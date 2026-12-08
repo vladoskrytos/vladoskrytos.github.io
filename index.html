@@ -83,6 +83,34 @@
     @media(max-width:760px){.offer-grid{grid-template-columns:1fr}.offer-card{min-height:0}.offer-desc{min-height:0}.offer-list{margin:18px 0}.faq-layout{grid-template-columns:1fr;gap:12px}.faq-intro p{max-width:450px}.faq-item summary{padding:17px 2px}.about-panel{grid-template-columns:1fr;gap:24px;min-height:0}.about-signature{min-height:180px;border-left:0;border-top:1px solid #ffffff20;padding-top:20px}.about-initial{width:112px;height:112px;font-size:58px}.about-caption{position:static;margin-top:13px}}
     @media(prefers-reduced-motion:reduce){.offer-card,.offer-link,.faq-item summary:after{transition:none!important;transform:none!important}}
   </style>
+  <style>
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); padding-block: clamp(36px, 7vw, 92px); }
+    .hero-copy h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1.04; }
+    .hero-copy .actions { row-gap: 10px; }
+    .hero-project { min-width: 0; margin: 0; }
+    .hero-project > a { display: block; overflow: hidden; border: 1px solid #5b626c; border-radius: 12px; background: #171b20; }
+    .hero-project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .hero-project figcaption { display: flex; gap: 6px 16px; flex-wrap: wrap; padding-top: 12px; font-size: 14px; }
+    .hero-project figcaption span, .service-row p, .service-help { color: #bec5ce; }
+    .service-list { margin-top: 28px; border-top: 1px solid #ffffff30; }
+    .service-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr) minmax(0, .9fr); gap: 12px 28px; align-items: start; padding: 20px 0; border-bottom: 1px solid #ffffff30; }
+    .service-row h3, .service-row p { margin: 0; }
+    .service-row a, .service-help a, .bot-demo summary { text-decoration: underline; text-underline-offset: .22em; }
+    .bot-demo summary { cursor: pointer; }
+    .bot-demo ol { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
+    .bot-demo li { padding: 8px 0; }
+    .bot-demo strong { display: block; }
+    .service-help { margin: 18px 0 0; }
+    .service-help a { color: #eceff2; }
+    .hero-project a:focus-visible, .service-row :is(a, summary):focus-visible, .hero-copy a:focus-visible { outline: 2px solid #eceff2; outline-offset: 4px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 22px; padding-block: 26px 34px; }
+      .hero-copy h1 { font-size: clamp(34px, 8vw, 48px); }
+      .hero-copy p { margin-block: 14px; }
+      .hero-copy .actions { margin: 18px 0 0; }
+      .service-row { grid-template-columns: 1fr; gap: 7px; }
+    }
+  </style>
 </head>
 <body>
   <header class="wrap top">
@@ -92,23 +120,59 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <main id="top">
     <div class="wrap hero">
-      <div><div class="eyebrow">Сайты и Telegram-боты для локального бизнеса</div><h1>Помогаю клиентам найти ваш бизнес</h1><p>Создаю понятные сайты для кафе, автосервисов и других компаний: услуги, цены, адрес и простой способ связаться или записаться.</p><div class="actions"><a class="button" href="#contact">Обсудить задачу <span aria-hidden="true">&nbsp;↗</span></a><a class="text-link" href="#finder">Подобрать формат ↓</a></div><div class="locations">Челябинск&nbsp; · &nbsp;Екатеринбург&nbsp; · &nbsp;Тюмень</div></div>
-      <div class="showcase" aria-label="Выбор сайта из портфолио"><div class="orb"></div><div class="mock"><div class="mock-top"><span>ПОРТФОЛИО</span><span>4 ПРОЕКТА</span></div><div class="mock-image"><span class="coffee-cup" aria-hidden="true"></span><span class="steam" aria-hidden="true"></span></div><div class="mock-caption"><b>Мои сайты</b><button class="showcase-toggle" type="button" aria-expanded="false" aria-controls="quick-projects">Все 4 сайта <span aria-hidden="true">＋</span></button></div></div><div class="quick-projects" id="quick-projects" aria-hidden="true"><div class="quick-projects-inner"><a class="quick-preview" href="https://chelyabinsk-demos.vercel.app/avto.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт автосервиса ГАРАЖ 74"><span class="quick-preview-shot"><img src="preview-garage.jpg" alt="" loading="lazy" decoding="async"><span class="quick-preview-hint">Открыть сайт&nbsp; ↗</span></span><span class="quick-preview-meta"><span class="quick-number">01</span><span class="quick-preview-label"><b>ГАРАЖ 74</b><small>Автосервис · Челябинск</small></span></span></a><a class="quick-preview" href="https://potolki-demo-chel.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт натяжных потолков"><span class="quick-preview-shot"><img src="preview-ceilings.jpg" alt="" loading="lazy" decoding="async"><span class="quick-preview-hint">Открыть сайт&nbsp; ↗</span></span><span class="quick-preview-meta"><span class="quick-number">02</span><span class="quick-preview-label"><b>Натяжные потолки</b><small>Три дизайн-концепции</small></span></span></a><a class="quick-preview" href="https://chelyabinsk-demos.vercel.app/kafe.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт кафе-пекарни СВОИ"><span class="quick-preview-shot"><img src="preview-cafe.jpg" alt="" loading="lazy" decoding="async"><span class="quick-preview-hint">Открыть сайт&nbsp; ↗</span></span><span class="quick-preview-meta"><span class="quick-number">03</span><span class="quick-preview-label"><b>СВОИ</b><small>Кафе-пекарня · Челябинск</small></span></span></a><a class="quick-preview" href="https://remont-kvartir-novostroy.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт ремонта квартир Основа"><span class="quick-preview-shot"><img src="preview-remont.jpg" alt="" loading="lazy" decoding="async"><span class="quick-preview-hint">Открыть сайт&nbsp; ↗</span></span><span class="quick-preview-meta"><span class="quick-number">04</span><span class="quick-preview-label"><b>Основа</b><small>Ремонт квартир</small></span></span></a></div></div></div>
+      <div class="hero-copy">
+        <h1>Сайты и Telegram-боты для малого бизнеса</h1>
+        <p>Помогаю кафе, автосервисам и другим компаниям показать услуги и упростить запись.</p>
+        <div class="actions">
+          <a class="button" href="https://t.me/VLADISLAVCODE11" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          <a class="text-link" href="#work">Смотреть работы</a>
+        </div>
+      </div>
+      <figure class="hero-project">
+        <a href="https://chelyabinsk-demos.vercel.app/avto.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо сайта «Гараж 74»">
+          <img src="preview-garage.jpg" width="1280" height="900" fetchpriority="high" alt="Первый экран сайта автосервиса «Гараж 74» с кнопкой записи">
+        </a>
+        <figcaption><strong>Гараж 74</strong><span>Демо сайта автосервиса с записью на ремонт</span></figcaption>
+      </figure>
     </div>
-    <div class="notice"><b>Сайты из портфолио.</b> Откройте каждую страницу прямо в окне или перейдите на полный сайт.</div>
-    <section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Избранные проекты</div><h2>Сайты для реального бизнеса</h2></div><p>Каждый проект решает конкретную задачу: помогает выбрать услугу, оценить предложение и сделать следующий шаг.</p></div>
+    <section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Избранные проекты</div><h2>Примеры сайтов</h2></div><p>Откройте демо, чтобы посмотреть, как устроены услуги и запись в разных нишах.</p></div>
       <div class="projects">
         <article class="project project-live"><div class="project-art"><div class="site-window"><div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-url">chelyabinsk-demos.vercel.app/avto.html</span></div><div class="site-screen"><iframe loading="lazy" title="Сайт автосервиса ГАРАЖ 74 в Челябинске" src="https://chelyabinsk-demos.vercel.app/avto.html" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div><div class="project-info"><div class="project-title"><h3>ГАРАЖ 74</h3><span>Автосервис · Челябинск</span></div><p>Лендинг автосервиса с акцентом на услугах и быстрой записи на ремонт.</p><a class="open-site" href="https://chelyabinsk-demos.vercel.app/avto.html" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a></div></article>
         <article class="project project-live"><div class="project-art"><div class="site-window"><div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-url">potolki-demo-chel.netlify.app</span></div><div class="site-screen"><iframe loading="lazy" title="Сайт натяжных потолков с тремя дизайн-концепциями" src="https://potolki-demo-chel.netlify.app/" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div><div class="project-info"><div class="project-title"><h3>Натяжные потолки</h3><span>Выбор дизайн-концепции</span></div><p>Три визуальных стиля помогают показать, как один бизнес может звучать по-разному.</p><a class="open-site" href="https://potolki-demo-chel.netlify.app/" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a></div></article>
         <article class="project project-live"><div class="project-art"><div class="site-window"><div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-url">chelyabinsk-demos.vercel.app/kafe.html</span></div><div class="site-screen"><iframe loading="lazy" title="Сайт кафе-пекарни СВОИ в Челябинске" src="https://chelyabinsk-demos.vercel.app/kafe.html" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div><div class="project-info"><div class="project-title"><h3>СВОИ</h3><span>Кафе-пекарня · Челябинск</span></div><p>Меню завтраков и выпечки знакомит с кафе и приглашает забронировать столик.</p><a class="open-site" href="https://chelyabinsk-demos.vercel.app/kafe.html" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a></div></article>
         <article class="project project-live"><div class="project-art"><div class="site-window"><div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-url">remont-kvartir-novostroy.vercel.app</span></div><div class="site-screen"><iframe loading="lazy" title="Сайт ремонта квартир в новостройках Основа" src="https://remont-kvartir-novostroy.vercel.app/" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div><div class="project-info"><div class="project-title"><h3>Основа</h3><span>Ремонт квартир</span></div><p>Ремонт под ключ с калькулятором, этапами работ и наглядными примерами «до и после».</p><a class="open-site" href="https://remont-kvartir-novostroy.vercel.app/" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a></div></article>
       </div></div></section>
-    <section class="services" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Чем могу помочь</div><h2>Цифровая основа для бизнеса</h2></div><p>Подбираю формат под задачу: быстро рассказать о компании, показать предложение или упростить запись.</p></div><div class="service-grid"><article class="service"><small>01 / САЙТ</small><h3>Лендинг</h3><p>Одна страница с услугами, преимуществами и понятным действием для клиента.</p></article><article class="service"><small>02 / ПРИСУТСТВИЕ</small><h3>Сайт-визитка</h3><p>Коротко о бизнесе, график, адрес, контакты и ссылки на нужные сервисы.</p></article><article class="service"><small>03 / АВТОМАТИЗАЦИЯ</small><h3>Telegram-бот</h3><p>Ответы на частые вопросы, сбор заявок или запись на услугу в удобном чате.</p></article></div></div></section>
-    <section class="offer-section" id="formats"><div class="wrap"><div class="section-head offer-head"><div><div class="eyebrow">Форматы работы</div><h2>Выберите, с чего начать</h2></div><p>Три понятных направления. Состав и стоимость подстрою под задачу вашего бизнеса.</p></div><div class="offer-grid">
-      <article class="offer-card"><div class="offer-top"><span>Присутствие в сети</span><span class="offer-index">01</span></div><h3>Сайт-визитка</h3><p class="offer-desc">Чтобы клиент сразу понял, чем вы занимаетесь и как с вами связаться.</p><ul class="offer-list"><li>Информация о компании и услугах</li><li>Адрес, контакты и ссылки</li><li>Удобное отображение на телефоне</li></ul><a class="offer-link" href="#finder" data-select-goal="Представить компанию">Подобрать этот формат <span aria-hidden="true">↗</span></a></article>
-      <article class="offer-card featured"><div class="offer-top"><span>Больше обращений</span><span class="offer-index">02</span></div><h3>Лендинг</h3><p class="offer-desc">Страница, которая знакомит с предложением и помогает сделать следующий шаг.</p><ul class="offer-list"><li>Структура под услуги и аудиторию</li><li>Преимущества, ответы и призыв связаться</li><li>Форма или кнопка мессенджера</li></ul><a class="offer-link" href="#finder" data-select-goal="Привлекать заявки">Подобрать этот формат <span aria-hidden="true">↗</span></a></article>
-      <article class="offer-card"><div class="offer-top"><span>Сайт и автоматизация</span><span class="offer-index">03</span></div><h3>Сайт + Telegram-бот</h3><p class="offer-desc">Для бизнеса, которому нужно рассказать об услугах и упростить приём обращений.</p><ul class="offer-list"><li>Страница с услугами и контактами</li><li>Сценарий бота под задачу бизнеса</li><li>Заявки, запись или частые вопросы</li></ul><a class="offer-link" href="#finder" data-select-goal="Упростить запись">Подобрать этот формат <span aria-hidden="true">↗</span></a></article>
-    </div><p class="offer-note">Стоимость и сроки зависят от состава проекта — обсудим их до начала работы.</p></div></section>    <section class="finder-section" id="finder"><div class="wrap"><div class="section-head finder-heading"><div><div class="eyebrow">Не знаете, с чего начать?</div><h2>Подберём формат под ваш бизнес</h2></div><p>Три коротких выбора — и будет готова идея проекта и сообщение для связи.</p></div><div class="finder-shell"><div class="finder-controls"><div class="finder-kicker"><span>01</span> Ваш проект</div><fieldset class="finder-group"><legend>Чем вы занимаетесь?</legend><div class="finder-options"><label class="finder-choice"><input type="radio" name="finder-business" value="Кафе или ресторан"><span>Кафе</span></label><label class="finder-choice"><input type="radio" name="finder-business" value="Автосервис"><span>Автосервис</span></label><label class="finder-choice"><input type="radio" name="finder-business" value="Другой бизнес"><span>Другое</span></label></div></fieldset><fieldset class="finder-group"><legend>Что хотите улучшить?</legend><div class="finder-options goals"><label class="finder-choice"><input type="radio" name="finder-goal" value="Привлекать заявки"><span>Получать больше заявок</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Представить компанию"><span>Красиво представить бизнес</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Упростить запись"><span>Упростить запись и вопросы</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Нужна помощь с выбором"><span>Пока выбираю</span></label></div></fieldset><fieldset class="finder-group"><legend>Где находится бизнес?</legend><div class="finder-options cities"><label class="finder-choice"><input type="radio" name="finder-city" value="Челябинск"><span>Челябинск</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Екатеринбург"><span>Екатеринбург</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Тюмень"><span>Тюмень</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Другое"><span>Другое</span></label></div><label class="finder-city-custom" id="finder-city-custom" for="finder-city-other" hidden><span>Напишите свой город</span><input id="finder-city-other" type="text" maxlength="48" placeholder="Например, Курган" autocomplete="address-level2"></label></fieldset><div class="finder-progress"><span id="finder-progress-text">Выбрано 0 из 3</span><span class="finder-progress-track"><i id="finder-progress-bar"></i></span></div></div><aside class="finder-result" id="finder-result" aria-live="polite"><div class="finder-result-top"><span>Ваш вариант</span><span class="finder-status" id="finder-status">Жду ваши ответы</span></div><div><h3 id="finder-title">Соберём идею вместе</h3><p id="finder-description">Выберите сферу, задачу и город — подскажу, какой формат поможет клиентам быстрее найти вас и обратиться.</p><div class="finder-tags" id="finder-tags"><span>Индивидуально</span><span>Без лишних шагов</span></div></div><div><div class="finder-actions"><a class="finder-action" id="finder-telegram" href="https://t.me/VLADISLAVCODE11" target="_blank" rel="noopener noreferrer" aria-disabled="true">Открыть Telegram&nbsp; ↗</a><a class="finder-action secondary" id="finder-whatsapp" href="https://wa.me/79517907239" target="_blank" rel="noopener noreferrer" aria-disabled="true">WhatsApp&nbsp; ↗</a></div><button class="finder-help" id="finder-copy" type="button" hidden>Скопировать заявку</button><p class="finder-help" id="finder-hint">Заполните три пункта — кнопки связи станут активными.</p></div></aside></div></div></section>
+    <section class="services" id="services">
+      <div class="wrap" id="formats">
+        <h2>Что могу сделать для вашего бизнеса</h2>
+        <div class="service-list">
+          <article class="service-row">
+            <h3>Сайт-визитка</h3>
+            <p>Покажу, чем вы занимаетесь, где вас найти и как с вами связаться.</p>
+            <a href="https://chelyabinsk-demos.vercel.app/kafe.html" target="_blank" rel="noopener noreferrer">Пример для кафе «Свои»</a>
+          </article>
+          <article class="service-row">
+            <h3>Лендинг</h3>
+            <p>Соберу на одной странице предложение, услуги и форму или кнопку для заявки.</p>
+            <a href="https://chelyabinsk-demos.vercel.app/avto.html" target="_blank" rel="noopener noreferrer">Пример для «Гаража 74»</a>
+          </article>
+          <article class="service-row">
+            <h3>Telegram-бот</h3>
+            <p>Настрою ответы на частые вопросы, приём заявок или запись в чате.</p>
+            <details class="bot-demo">
+              <summary>Пример записи</summary>
+              <ol aria-label="Пример диалога с ботом">
+                <li><strong>Бот</strong> На какую услугу хотите записаться?</li>
+                <li><strong>Клиент</strong> На диагностику.</li>
+                <li><strong>Бот</strong> Выберите время: 12:00 или 15:30.</li>
+              </ol>
+            </details>
+          </article>
+        </div>
+        <p class="service-help">Сроки и стоимость обсудим до начала работы. <a href="#finder">Подобрать формат</a></p>
+      </div>
+    </section>
+    <section class="finder-section" id="finder"><div class="wrap"><div class="section-head finder-heading"><div><div class="eyebrow">Не знаете, с чего начать?</div><h2>Подберём формат под ваш бизнес</h2></div><p>Три коротких выбора — и будет готова идея проекта и сообщение для связи.</p></div><div class="finder-shell"><div class="finder-controls"><div class="finder-kicker"><span>01</span> Ваш проект</div><fieldset class="finder-group"><legend>Чем вы занимаетесь?</legend><div class="finder-options"><label class="finder-choice"><input type="radio" name="finder-business" value="Кафе или ресторан"><span>Кафе</span></label><label class="finder-choice"><input type="radio" name="finder-business" value="Автосервис"><span>Автосервис</span></label><label class="finder-choice"><input type="radio" name="finder-business" value="Другой бизнес"><span>Другое</span></label></div></fieldset><fieldset class="finder-group"><legend>Что хотите улучшить?</legend><div class="finder-options goals"><label class="finder-choice"><input type="radio" name="finder-goal" value="Привлекать заявки"><span>Получать больше заявок</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Представить компанию"><span>Красиво представить бизнес</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Упростить запись"><span>Упростить запись и вопросы</span></label><label class="finder-choice"><input type="radio" name="finder-goal" value="Нужна помощь с выбором"><span>Пока выбираю</span></label></div></fieldset><fieldset class="finder-group"><legend>Где находится бизнес?</legend><div class="finder-options cities"><label class="finder-choice"><input type="radio" name="finder-city" value="Челябинск"><span>Челябинск</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Екатеринбург"><span>Екатеринбург</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Тюмень"><span>Тюмень</span></label><label class="finder-choice"><input type="radio" name="finder-city" value="Другое"><span>Другое</span></label></div><label class="finder-city-custom" id="finder-city-custom" for="finder-city-other" hidden><span>Напишите свой город</span><input id="finder-city-other" type="text" maxlength="48" placeholder="Например, Курган" autocomplete="address-level2"></label></fieldset><div class="finder-progress"><span id="finder-progress-text">Выбрано 0 из 3</span><span class="finder-progress-track"><i id="finder-progress-bar"></i></span></div></div><aside class="finder-result" id="finder-result" aria-live="polite"><div class="finder-result-top"><span>Ваш вариант</span><span class="finder-status" id="finder-status">Жду ваши ответы</span></div><div><h3 id="finder-title">Соберём идею вместе</h3><p id="finder-description">Выберите сферу, задачу и город — подскажу, какой формат поможет клиентам быстрее найти вас и обратиться.</p><div class="finder-tags" id="finder-tags"><span>Индивидуально</span><span>Без лишних шагов</span></div></div><div><div class="finder-actions"><a class="finder-action" id="finder-telegram" href="https://t.me/VLADISLAVCODE11" target="_blank" rel="noopener noreferrer" aria-disabled="true">Открыть Telegram&nbsp; ↗</a><a class="finder-action secondary" id="finder-whatsapp" href="https://wa.me/79517907239" target="_blank" rel="noopener noreferrer" aria-disabled="true">WhatsApp&nbsp; ↗</a></div><button class="finder-help" id="finder-copy" type="button" hidden>Скопировать заявку</button><p class="finder-help" id="finder-hint">Заполните три пункта — кнопки связи станут активными.</p></div></aside></div></div></section>
     <section><div class="wrap process"><div><div class="eyebrow">Как работаем</div><h2>Понятно от идеи до запуска</h2><p class="process-intro">Обсуждаем задачу простыми словами и согласуем содержание до начала разработки.</p></div><div class="steps"><div class="step"><span class="step-number">01</span><div><h3>Разбираемся в задаче</h3><p>Кто ваши клиенты и что им важно узнать или сделать?</p></div></div><div class="step"><span class="step-number">02</span><div><h3>Собираем структуру и стиль</h3><p>Согласуем блоки, тексты и визуальное направление.</p></div></div><div class="step"><span class="step-number">03</span><div><h3>Разрабатываем и проверяем</h3><p>Готовим сайт или бота и проходим ключевой сценарий.</p></div></div><div class="step"><span class="step-number">04</span><div><h3>Публикуем</h3><p>Помогаем подготовить проект к запуску и передаём доступы.</p></div></div></div></div></section>
     <section class="about-section" id="about"><div class="wrap"><div class="about-panel"><div class="about-copy"><div class="eyebrow">Обо мне</div><h2>Привет, я Владислав.</h2><p>Разрабатываю сайты и Telegram-ботов. В работе для меня важны взаимопонимание и тёплое общение: сначала спокойно обсуждаем вашу задачу, затем вместе находим подходящее решение.</p><div class="about-values"><span>Внимательно слушаю</span><span>Обсуждаю открыто</span><span>Подбираю решение вместе с вами</span></div></div><div class="about-signature" aria-label="Владислав, разработчик сайтов"><div class="about-initial" aria-hidden="true">В.</div><div class="about-caption"><b>Владислав</b><span>Разработка сайтов для бизнеса</span></div></div></div></div></section>
     <section class="faq-section" id="faq"><div class="wrap faq-layout"><div class="faq-intro"><div class="eyebrow">Коротко о главном</div><h2>Частые вопросы</h2><p>Если не нашли ответ — расскажите о задаче, и обсудим её лично.</p></div><div class="faq-list">
@@ -122,7 +186,7 @@
   <footer class="wrap footer"><div>© 2026 · Веб-разработка для бизнеса</div><div class="footer-note">Некоторые цены и данные на сайтах-примерах могут быть демонстрационными.</div></footer>
   <script>
     // Небольшое появление карточек при прокрутке; сайт работает и без JavaScript.
-    const animated = document.querySelectorAll('.project, .service, .step, .contact, .about-panel');
+    const animated = document.querySelectorAll('.step, .contact, .about-panel');
     animated.forEach((item, index) => { item.classList.add('reveal'); item.style.transitionDelay = `${(index % 3) * 80}ms`; });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -147,27 +211,6 @@
       });
     };
     window.addEventListener('scroll', updateProgress, { passive: true });
-    const showcase = document.querySelector('.showcase');
-    const showcaseToggle = document.querySelector('.showcase-toggle');
-    const quickProjects = document.querySelector('#quick-projects');
-    let showcasePinned = false;
-    let showcaseHovered = false;
-    const setShowcaseOpen = open => {
-      showcase.classList.toggle('is-open', open);
-      showcaseToggle.setAttribute('aria-expanded', String(open));
-      quickProjects.setAttribute('aria-hidden', String(!open));
-    };
-    showcase.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { showcaseHovered = true; setShowcaseOpen(true); } });
-    showcase.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { showcaseHovered = false; if (!showcasePinned && !showcase.contains(document.activeElement)) setShowcaseOpen(false); } });
-    showcase.addEventListener('focusin', () => setShowcaseOpen(true));
-    showcase.addEventListener('focusout', event => { if (!showcase.contains(event.relatedTarget) && !showcasePinned) setShowcaseOpen(false); });
-    showcaseToggle.addEventListener('click', () => {
-      showcasePinned = !showcasePinned;
-      setShowcaseOpen(showcasePinned || showcaseHovered);
-    });
-    showcase.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { showcasePinned = false; showcaseToggle.focus(); setShowcaseOpen(false); }
-    });
     const finderForm = document.querySelector('.finder-controls');
     const finderResult = document.querySelector('#finder-result');
     const finderProgressText = document.querySelector('#finder-progress-text');
@@ -243,10 +286,7 @@
       finderCopy.textContent = 'Готово — заявка скопирована ✓';
       finderHint.textContent = 'Теперь откройте Telegram и вставьте текст в чат.';
     });
-    document.querySelectorAll('[data-select-goal]').forEach(link => link.addEventListener('click', () => {
-      const goal = document.querySelector('input[name="finder-goal"][value="' + link.dataset.selectGoal + '"]');
-      if (goal) { goal.checked = true; goal.dispatchEvent(new Event('change', { bubbles: true })); }
-    }));    document.querySelector('#lead-form').addEventListener('submit', event => {
+    document.querySelector('#lead-form').addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const message = `Здравствуйте! Нужен сайт или бот. Бизнес: ${data.get('business')}. Город: ${data.get('city')}. Услуга: ${data.get('service')}.`;
